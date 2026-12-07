@@ -5,7 +5,7 @@ Thank you for helping make Zero-Trust DLP tooling stronger!
 ## Local Setup
 
 ```bash
-git clone https://github.com/gavicoding/pii-screenshot-guard.git
+git clone https://github.com/gavicode/pii-screenshot-guard.git
 cd pii-screenshot-guard
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```

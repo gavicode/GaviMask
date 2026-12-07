@@ -6,15 +6,15 @@
 
 # 🛡️ pii-screenshot-guard: detector de dados pessoais e senhas
 
-[![CI](https://github.com/gavicoding/pii-screenshot-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicoding/pii-screenshot-guard/actions/workflows/ci.yml)
-[![Documentação](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://gavicoding.github.io/pii-screenshot-guard/)
+[![CI](https://github.com/gavicode/pii-screenshot-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/pii-screenshot-guard/actions/workflows/ci.yml)
+[![Documentação](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://gavicode.github.io/pii-screenshot-guard/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](pyproject.toml)
 [![Licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache_2.0-green.svg)](LICENSE)
 
 Procura **CPF, CNPJ, cartão de crédito, e-mail, telefone, senhas, chaves de API, tokens e IPs internos** em logs, arquivos, pull requests e prints de tela, e **mascara** o que encontrar antes que isso saia da sua equipe. Funciona como comando, como biblioteca Python ou como etapa do CI.
 
-🌐 **Documentação:** [https://gavicoding.github.io/pii-screenshot-guard/](https://gavicoding.github.io/pii-screenshot-guard/)
+🌐 **Documentação:** [https://gavicode.github.io/pii-screenshot-guard/](https://gavicode.github.io/pii-screenshot-guard/)
 
 ---
 
@@ -70,7 +70,7 @@ pii-guard redact app.log -o app.sanitized.log
 
 # Conferir as linhas adicionadas de um pull request no GitHub (e, se quiser, comentar nele)
 export GITHUB_TOKEN="<seu_token_github>"
-pii-guard github-pr --repo gavicoding/pii-screenshot-guard --pr 1 --format markdown --comment
+pii-guard github-pr --repo gavicode/pii-screenshot-guard --pr 1 --format markdown --comment
 ```
 
 Códigos de saída: `0` nada encontrado (abaixo do `--fail-on`), `1` achado com gravidade igual ou acima do `--fail-on`, `2` caminho inexistente ou arquivo que não pôde ser lido.

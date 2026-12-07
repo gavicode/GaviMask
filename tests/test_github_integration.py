@@ -91,18 +91,18 @@ class TestGitHubPRIntegration(unittest.TestCase):
 
         with patch("pii_guard.github_integration.urllib.request.urlopen", side_effect=fake_urlopen):
             client = GitHubPRClient(token="test-auth-token")
-            report = client.audit_pull_request("gavicoding/demo", 7, post_comment=True)
+            report = client.audit_pull_request("gavicode/demo", 7, post_comment=True)
 
         self.assertEqual(report.total_findings, 1)
         self.assertEqual(len(recorded_requests), 2)
         get_req, post_req = recorded_requests
         self.assertEqual(get_req[0], "GET")
-        self.assertTrue(get_req[1].endswith("/repos/gavicoding/demo/pulls/7"))
+        self.assertTrue(get_req[1].endswith("/repos/gavicode/demo/pulls/7"))
         self.assertEqual(get_req[2]["Accept"], "application/vnd.github.v3.diff")
         self.assertEqual(get_req[2]["Authorization"], "Bearer test-auth-token")
 
         self.assertEqual(post_req[0], "POST")
-        self.assertTrue(post_req[1].endswith("/repos/gavicoding/demo/issues/7/comments"))
+        self.assertTrue(post_req[1].endswith("/repos/gavicode/demo/issues/7/comments"))
         posted_payload = json.loads(post_req[3].decode("utf-8"))
         self.assertIn("GITHUB_TOKEN", posted_payload["body"])
         self.assertNotIn(gh_tok, posted_payload["body"])
@@ -121,7 +121,7 @@ class TestGitHubPRIntegration(unittest.TestCase):
         ):
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
-                rc = main(["github-pr", "--repo", "gavicoding/demo", "--pr", "12", "--format", "json"])
+                rc = main(["github-pr", "--repo", "gavicode/demo", "--pr", "12", "--format", "json"])
         self.assertEqual(rc, 1)
         data = json.loads(out.getvalue())
         self.assertEqual(data["total_findings"], 1)

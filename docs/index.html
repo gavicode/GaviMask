@@ -89,8 +89,8 @@
         A Python Zero-Trust Data Loss Prevention (DLP) CLI, library, and GitHub Pull Request API auditor that catches LGPD/GDPR PII, API keys, database passwords, and internal RFC 1918 IPs across logs, PR diffs, and screenshots before they leak.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/gavicoding/pii-screenshot-guard">View on GitHub</a>
-        <a class="btn btn-secondary" href="https://github.com/gavicoding/pii-screenshot-guard/releases">Releases (v1.0.0)</a>
+        <a class="btn btn-primary" href="https://github.com/gavicode/pii-screenshot-guard">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/gavicode/pii-screenshot-guard/releases">Releases (v1.0.0)</a>
         <a class="btn btn-secondary" href="mailto:gavicoding@gmail.com">Support Contact</a>
       </div>
     </header>
@@ -115,7 +115,7 @@
     </div>
 
     <h2>Quick Start (CLI)</h2>
-    <pre><code>pip install git+https://github.com/gavicoding/pii-screenshot-guard.git
+    <pre><code>pip install git+https://github.com/gavicode/pii-screenshot-guard.git
 
 # Scan files, directories, or piped diffs
 pii-guard scan ./logs --fail-on medium --format markdown
@@ -129,7 +129,7 @@ pii-guard redact app.log -o app.sanitized.log</code></pre>
       Run <code>pii-guard github-pr</code> in CI or locally to audit Pull Request diffs directly against the GitHub REST API (<code>GET /repos/{owner}/{repo}/pulls/{pr}</code>) and optionally post a masked comment via <code>POST /repos/{owner}/{repo}/issues/{pr}/comments</code>.
     </p>
     <pre><code>export GITHUB_TOKEN="ghp_..."
-pii-guard github-pr --repo gavicoding/pii-screenshot-guard --pr 1 --format markdown --comment</code></pre>
+pii-guard github-pr --repo gavicode/pii-screenshot-guard --pr 1 --format markdown --comment</code></pre>
 
     <h2>Key Detection Rules</h2>
     <table>
@@ -149,7 +149,7 @@ pii-guard github-pr --repo gavicoding/pii-screenshot-guard --pr 1 --format markd
     </table>
 
     <footer>
-      Built by <a href="https://github.com/gavicoding">Gabriel Souza (@gavicoding)</a> · Apache License 2.0 · Support: <a href="mailto:gavicoding@gmail.com">gavicoding@gmail.com</a>
+      Built by <a href="https://github.com/gavicode">Gabriel Souza (@gavicode)</a> · Apache License 2.0 · Support: <a href="mailto:gavicoding@gmail.com">gavicoding@gmail.com</a>
     </footer>
   </div>
 </body>
