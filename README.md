@@ -1,20 +1,40 @@
-<p align="center">
-  <img src="assets/cover.png" alt="pii-screenshot-guard · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-en.png" alt="GaviMask" width="100%"></p>
 
-**🇺🇸 English** | [🇧🇷 Português](README.pt-BR.md)
+<h1 align="center">GaviMask</h1>
+<p align="center"><b>Hides IDs, card numbers, passwords and keys in screenshots and logs before they are shared.</b></p>
 
-# 🛡️ pii-screenshot-guard
+<div align="center">
 
-[![CI](https://github.com/gavicode/pii-screenshot-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/pii-screenshot-guard/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://gavicode.github.io/pii-screenshot-guard/)
+[![CI](https://github.com/gavicode/GaviMask/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/GaviMask/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://gavicode.github.io/GaviMask/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Zero Core Deps](https://img.shields.io/badge/core_dependencies-0_(stdlib)-brightgreen.svg)](pyproject.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 
+</div>
+
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a></p>
+
+<p align="center"><a href="https://gavicode.github.io/GaviMask/"><b>👉 Try it in your browser, free</b></a></p>
+
+## ▶ See it working
+
+<a href="https://gavicode.github.io/assets/video/pii.mp4"><img src="assets/gavi/demo.gif" alt="GaviMask demo" width="100%"></a>
+
+<sub>Click to watch the full video · 100% fictional data</sub>
+
+## In 30 seconds
+
+| | |
+|---|---|
+| **The problem** | Personal data leaks in screenshots and logs attached to tickets and chats. |
+| **What it does** | Reads the image (OCR) and text, finds sensitive data and covers it automatically. |
+| **The result** | The file leaves clean: leak risk (privacy law) is cut at the source. |
+| **Who it's for** | Support, dev and compliance teams that share screenshots and logs. |
+
 A **Zero-Trust Data Loss Prevention (DLP)** CLI, Python library, and **GitHub PR API Auditor** to detect **LGPD / GDPR PII**, **hardcoded API keys & tokens**, **database connection strings**, and **internal RFC 1918 network IPs** across logs, support tickets, PR diffs, and screenshots before they leave your environment.
 
-🌐 **Documentation:** [https://gavicode.github.io/pii-screenshot-guard/](https://gavicode.github.io/pii-screenshot-guard/)
+🌐 **Documentation:** [https://gavicode.github.io/GaviMask/](https://gavicode.github.io/GaviMask/)
 
 ---
 

@@ -1,20 +1,40 @@
-<p align="center">
-  <img src="assets/cover.png" alt="pii-screenshot-guard · Verde Terminal cover" width="100%" />
-</p>
+<p align="center"><img src="assets/gavi/cover-pt.png" alt="GaviMask" width="100%"></p>
 
-[🇺🇸 English](README.md) | **🇧🇷 Português**
+<h1 align="center">GaviMask</h1>
+<p align="center"><b>Esconde CPF, cartão, senha e chaves em prints e logs antes de serem compartilhados.</b></p>
 
-# 🛡️ pii-screenshot-guard: detector de dados pessoais e senhas
+<div align="center">
 
-[![CI](https://github.com/gavicode/pii-screenshot-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/pii-screenshot-guard/actions/workflows/ci.yml)
-[![Documentação](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://gavicode.github.io/pii-screenshot-guard/)
+[![CI](https://github.com/gavicode/GaviMask/actions/workflows/ci.yml/badge.svg)](https://github.com/gavicode/GaviMask/actions/workflows/ci.yml)
+[![Documentação](https://img.shields.io/badge/docs-GitHub%20Pages-0A66C2.svg)](https://gavicode.github.io/GaviMask/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![Sem dependências](https://img.shields.io/badge/depend%C3%AAncias-0-brightgreen.svg)](pyproject.toml)
 [![Licença: Apache-2.0](https://img.shields.io/badge/licen%C3%A7a-Apache_2.0-green.svg)](LICENSE)
 
+</div>
+
+<p align="center"><a href="README.md">English</a> · <b>Português</b></p>
+
+<p align="center"><a href="https://gavicode.github.io/GaviMask/"><b>👉 Use agora no navegador, grátis</b></a></p>
+
+## ▶ Veja funcionando
+
+<a href="https://gavicode.github.io/assets/video/pii.mp4"><img src="assets/gavi/demo.gif" alt="GaviMask demo" width="100%"></a>
+
+<sub>Clique para ver o vídeo completo · dados 100% fictícios</sub>
+
+## Em 30 segundos
+
+| | |
+|---|---|
+| **A dor** | Dados pessoais vazam em prints e logs anexados a chamados e conversas. |
+| **O que faz** | Lê a imagem (OCR) e o texto, encontra dados sensíveis e cobre automaticamente. |
+| **O resultado** | O arquivo sai limpo: o risco de vazamento (LGPD) é cortado na origem. |
+| **Para quem é** | Equipes de suporte, desenvolvimento e compliance que trocam prints e logs. |
+
 Procura **CPF, CNPJ, cartão de crédito, e-mail, telefone, senhas, chaves de API, tokens e IPs internos** em logs, arquivos, pull requests e prints de tela, e **mascara** o que encontrar antes que isso saia da sua equipe. Funciona como comando, como biblioteca Python ou como etapa do CI.
 
-🌐 **Documentação:** [https://gavicode.github.io/pii-screenshot-guard/](https://gavicode.github.io/pii-screenshot-guard/)
+🌐 **Documentação:** [https://gavicode.github.io/GaviMask/](https://gavicode.github.io/GaviMask/)
 
 ---
 
