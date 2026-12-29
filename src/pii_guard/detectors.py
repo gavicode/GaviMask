@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Callable, Iterable, Sequence
 
 from .models import Finding, ScanReport, Severity
 from .validators import is_rfc1918_ipv4, is_valid_cnpj, is_valid_cpf, is_valid_luhn

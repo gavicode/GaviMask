@@ -7,7 +7,7 @@ import json
 import mimetypes
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import urllib.request
 from pathlib import Path
 from typing import Protocol
@@ -44,7 +44,8 @@ class TesseractOCRAnalyzer:
             raise RuntimeError(
                 "Tesseract OCR binary not found on PATH. Install tesseract-ocr to scan images locally."
             )
-        proc = subprocess.run(
+        # Fixed program and argument list, no shell: the image path is one argument.
+        proc = subprocess.run(  # nosec B603 B607
             ["tesseract", str(image_path), "stdout", "-l", self.lang],
             capture_output=True,
             text=True,
@@ -78,7 +79,6 @@ class GeminiVisionAnalyzer:
 
         endpoint = (
             f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
-            f"?key={self.api_key}"
         )
         body = {
             "contents": [
@@ -94,10 +94,10 @@ class GeminiVisionAnalyzer:
         req = urllib.request.Request(
             endpoint,
             data=json.dumps(body).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+        with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:  # nosec B310
             payload = json.loads(resp.read().decode("utf-8"))
 
         text = payload["candidates"][0]["content"]["parts"][0]["text"]

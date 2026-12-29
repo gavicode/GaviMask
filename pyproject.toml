@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pii-screenshot-guard"
-version = "1.0.0"
+version = "1.0.1"
 description = "Zero-Trust DLP CLI & library to detect LGPD/GDPR PII, credentials, API keys & internal IPs in logs, tickets, and screenshots before sharing."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-authors = [{ name = "Gabriel Souza", email = "gavicoding@gmail.com" }]
+authors = [{ name = "Gabriel Souza", email = "contato@gavicode.com" }]
 keywords = ["dlp", "lgpd", "gdpr", "pii", "security", "secret-scanning", "cli", "privacy"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
