@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from .detectors import DLPScanner
 from .models import ScanReport
 
-_HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
+_HUNK_RE = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
 def parse_added_diff_lines(diff_text: str) -> list[tuple[str, int, str]]:
@@ -21,38 +21,46 @@ def parse_added_diff_lines(diff_text: str) -> list[tuple[str, int, str]]:
     added: list[tuple[str, int, str]] = []
     current_file = "<diff>"
     current_line = 0
-    in_hunk = False
+    old_left = new_left = 0
 
-    for raw_line in diff_text.splitlines():
-        if raw_line.startswith("diff --git "):
-            in_hunk = False
+    # The hunk header says how many lines follow, so an added line that itself starts
+    # with "++ " is scanned as content instead of being mistaken for a file header.
+    # Split on "\n" only: str.splitlines() would also cut at characters such as U+2028.
+    for raw_line in diff_text.split("\n"):
+        raw_line = raw_line.removesuffix("\r")
+        # A cut or hand-edited diff may not match its own counts: a new header always resets them.
+        if raw_line.startswith(("diff --git ", "@@ -")):
+            old_left = new_left = 0
+
+        if old_left > 0 or new_left > 0:
+            if raw_line.startswith("+"):
+                added.append((current_file, current_line, raw_line[1:]))
+                current_line += 1
+                new_left -= 1
+            elif raw_line.startswith("-"):
+                old_left -= 1
+            elif not raw_line.startswith("\\"):
+                current_line += 1
+                old_left -= 1
+                new_left -= 1
             continue
+
         if raw_line.startswith("+++ "):
             target = raw_line[4:].strip()
             if target != "/dev/null":
-                current_file = target[2:] if target.startswith("b/") else target
+                current_file = target.removeprefix("b/")
             continue
-        if raw_line.startswith("--- "):
+        if raw_line.startswith("+") and current_line > 0:
+            added.append((current_file, current_line, raw_line[1:]))
+            current_line += 1
             continue
 
         hunk_match = _HUNK_RE.match(raw_line)
         if hunk_match:
-            current_line = int(hunk_match.group(1))
-            in_hunk = True
-            continue
-
-        if not in_hunk:
-            continue
-
-        if raw_line.startswith("+"):
-            added.append((current_file, current_line, raw_line[1:]))
-            current_line += 1
-        elif raw_line.startswith("-"):
-            continue
-        elif raw_line.startswith("\\"):
-            continue
-        else:
-            current_line += 1
+            old_count, start, new_count = hunk_match.groups()
+            current_line = int(start)
+            old_left = int(old_count) if old_count is not None else 1
+            new_left = int(new_count) if new_count is not None else 1
 
     return added
 

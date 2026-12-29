@@ -28,6 +28,26 @@ class _FakeHTTPResponse:
 
 
 class TestGitHubPRIntegration(unittest.TestCase):
+    def test_added_line_that_looks_like_a_file_header_is_scanned(self):
+        diff = "--- a/notes.md\n+++ b/notes.md\n@@ -1,2 +1,3 @@\n intro\n+++ secret note\n end\n"
+        self.assertEqual(parse_added_diff_lines(diff), [("notes.md", 2, "++ secret note")])
+
+    def test_unicode_line_separator_does_not_hide_the_rest_of_the_line(self):
+        diff = "--- a/n.md\n+++ b/n.md\n@@ -0,0 +1,2 @@\n+one\u2028still one\n+two\n"
+        self.assertEqual(parse_added_diff_lines(diff), [("n.md", 1, "one\u2028still one"), ("n.md", 2, "two")])
+
+    def test_lines_beyond_the_announced_count_are_still_scanned(self):
+        diff = "--- a/x\n+++ b/x\n@@ -1 +1 @@\n-a\n+b\n+extra\n"
+        self.assertEqual(parse_added_diff_lines(diff), [("x", 1, "b"), ("x", 2, "extra")])
+
+    def test_cut_hunk_does_not_swallow_the_next_one(self):
+        diff = "--- a/x\n+++ b/x\n@@ -1,9 +1,9 @@\n+one\n@@ -20,0 +20 @@\n+two\n"
+        self.assertEqual(parse_added_diff_lines(diff), [("x", 1, "one"), ("x", 20, "two")])
+
+    def test_two_files_without_git_headers(self):
+        diff = "--- a/x\n+++ b/x\n@@ -1 +1 @@\n-old\n+new\n--- a/y\n+++ b/y\n@@ -0,0 +1 @@\n+other\n"
+        self.assertEqual(parse_added_diff_lines(diff), [("x", 1, "new"), ("y", 1, "other")])
+
     def test_parse_added_diff_lines_tracks_file_and_line_numbers(self):
         sample_diff = (
             "diff --git a/src/app.py b/src/app.py\n"
