@@ -2,6 +2,11 @@
 
 Notable changes to GaviMask. Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+- Documentation, cover and demo: they said that screenshots come out covered. GaviMask covers text only. In screenshots it lists what it found and never edits the image.
+
 ## 1.0.1 (2026-12-29)
 
 ### Security

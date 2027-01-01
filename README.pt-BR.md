@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/gavi/cover-pt.png" alt="GaviMask" width="100%"></p>
 
 <h1 align="center">GaviMask</h1>
-<p align="center"><b>Esconde CPF, cartão, senha e chaves em prints e logs antes de serem compartilhados.</b></p>
+<p align="center"><b>Esconde CPF, cartão, senha e chaves em textos e logs antes de serem compartilhados.</b></p>
 
 <div align="center">
 
@@ -19,20 +19,20 @@
 
 ## ▶ Veja funcionando
 
-<a href="https://gavicode.github.io/assets/video/pii.mp4"><img src="assets/gavi/demo.gif" alt="GaviMask demo" width="100%"></a>
+<img src="assets/gavi/demo.gif" alt="GaviMask cobrindo CPF, cartão e senha num registro de texto" width="100%">
 
-<sub>Clique para ver o vídeo completo · dados 100% fictícios</sub>
+<sub>Dados 100% fictícios</sub>
 
 ## Em 30 segundos
 
 | | |
 |---|---|
-| **A dor** | Dados pessoais vazam em prints e logs anexados a chamados e conversas. |
-| **O que faz** | Lê a imagem (OCR) e o texto, encontra dados sensíveis e cobre automaticamente. |
-| **O resultado** | O arquivo sai limpo: o risco de vazamento (LGPD) é cortado na origem. |
-| **Para quem é** | Equipes de suporte, desenvolvimento e compliance que trocam prints e logs. |
+| **A dor** | Dados pessoais vazam em logs e textos colados em chamados e conversas. |
+| **O que faz** | Lê o texto, encontra dados sensíveis e cobre automaticamente. Em prints, só aponta o que achou, sem alterar a imagem. |
+| **O resultado** | O texto sai com os dados encontrados cobertos: o risco de vazamento (LGPD) é cortado na origem. |
+| **Para quem é** | Equipes de suporte, desenvolvimento e compliance que trocam logs e registros. |
 
-Procura **CPF, CNPJ, cartão de crédito, e-mail, telefone, senhas, chaves de API, tokens e IPs internos** em logs, arquivos, pull requests e prints de tela, e **mascara** o que encontrar antes que isso saia da sua equipe. Funciona como comando, como biblioteca Python ou como etapa do CI.
+Procura **CPF, CNPJ, cartão de crédito, e-mail, telefone, senhas, chaves de API, tokens e IPs internos** em logs, arquivos e pull requests, e **mascara** no texto o que encontrar antes que isso saia da sua equipe. Funciona como comando, como biblioteca Python ou como etapa do CI.
 
 🌐 **Documentação:** [https://gavicode.github.io/GaviMask/](https://gavicode.github.io/GaviMask/)
 
@@ -40,9 +40,9 @@ Procura **CPF, CNPJ, cartão de crédito, e-mail, telefone, senhas, chaves de AP
 
 ## Para que serve
 
-Um dos jeitos mais comuns de vazar dado é o mais inocente: alguém cola um log num chamado, manda um print no chat ou sobe um arquivo de configuração no GitHub. Junto vão o CPF de um cliente, o IP de um servidor interno ou uma chave de API.
+Um dos jeitos mais comuns de vazar dado é o mais inocente: alguém cola um log num chamado ou sobe um arquivo de configuração no GitHub. Junto vão o CPF de um cliente, o IP de um servidor interno ou uma chave de API.
 
-Esta ferramenta confere o texto (ou a imagem) **antes** de você compartilhar e mostra o que precisa ser escondido.
+Esta ferramenta confere o texto **antes** de você compartilhar e cobre o que precisa ser escondido.
 
 ## O que você ganha
 
@@ -61,7 +61,7 @@ flowchart LR
     Tipo -->|"Texto, log, diff"| Scanner["DLPScanner\nregras + módulo 11 / Luhn / IPs privados"]
     Tipo -->|"Imagem (PNG/JPG)"| Imagem["Leitura da imagem\nOCR local ou API de visão"]
     Imagem --> Scanner
-    Scanner --> Saida["Relatório mascarado (tabela, JSON, Markdown)\nou arquivo limpo"]
+    Scanner --> Saida["Relatório mascarado (tabela, JSON, Markdown)\nou, só para texto, o arquivo coberto"]
 ```
 
 ---
@@ -131,7 +131,7 @@ As mensagens da ferramenta são em inglês.
 
 ## Prints de tela (opcional)
 
-Para imagens, o texto é lido primeiro e depois passa pelas mesmas regras:
+O GaviMask **não cobre nem altera imagens**. Pela biblioteca Python, ele lê o texto do print, passa pelas mesmas regras e lista o que achou, para você esconder antes de enviar:
 
 ```python
 from pathlib import Path
