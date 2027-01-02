@@ -46,7 +46,7 @@ Esta ferramenta confere o texto **antes** de você compartilhar e cobre o que pr
 
 ## O que você ganha
 
-- **Vazamento barrado antes de acontecer:** dá para rodar no CI e reprovar o pull request que tenta subir uma senha ou um CPF.
+- **Bloqueio no CI:** reprova o pull request que tenta subir uma senha ou um CPF.
 - **Quase nenhum alarme falso:** CPF e CNPJ são validados pelo dígito verificador (módulo 11) e cartões pelo algoritmo de Luhn. Um número qualquer com 11 dígitos não é tratado como CPF.
 - **O relatório também não vaza:** o resultado mostra só uma prévia mascarada (ex.: `529***25`), nunca o valor completo, então o log do próprio CI continua seguro.
 - **Nada para instalar além do Python:** usa só a biblioteca padrão do Python 3.10+.

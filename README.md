@@ -46,7 +46,7 @@ This tool checks the text **before** you share it and masks what should not leav
 
 **What you gain**
 
-- **Leaks stopped before they happen:** run it in CI and fail the pull request that tries to push a password or a CPF.
+- **Blocked in CI:** it fails the pull request that tries to push a password or a CPF.
 - **Very few false alarms:** CPF and CNPJ are validated by their check digits and cards by the Luhn algorithm, so any random 11-digit number is not treated as a CPF.
 - **The report does not leak either:** results only show a masked preview (e.g. `529***25`).
 
